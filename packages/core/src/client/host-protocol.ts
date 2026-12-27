@@ -51,7 +51,11 @@ export function serializeTraceForHost(info: ElementTraceInfo): V3InspectorTraceS
 }
 
 /** 经 JSON 深拷贝后再 postMessage，避免 VNode/DOM 等不可克隆对象 */
-export function postV3InspectorMessage(target: Window, message: unknown, targetOrigin: string): boolean {
+export function postV3InspectorMessage(
+  target: Window,
+  message: unknown,
+  targetOrigin: string,
+): boolean {
   let body: unknown
   try {
     body = JSON.parse(JSON.stringify(message))

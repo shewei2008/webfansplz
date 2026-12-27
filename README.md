@@ -106,7 +106,6 @@ pnpm play:vue
 pnpm play:nuxt
 ```
 
-
 **前置**：Node ≥ 22.12，用 pnpm。
 
 ```powershell
@@ -131,5 +130,3 @@ pnpm dev
 Vue playground 里默认 `launchEditor: 'cursor'`，按 **Ctrl+Shift** 开关 Inspector，点元素跳源码。
 
 【指阅】
-
-

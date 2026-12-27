@@ -748,7 +748,12 @@ export function mountOverlay(): () => void {
   document.addEventListener('scroll', refreshOverlay, true)
   window.addEventListener('resize', refreshOverlay)
 
-  const hoverLayers = { margin: marginPath, padding: paddingPath, content: contentPath, empty: emptyPath }
+  const hoverLayers = {
+    margin: marginPath,
+    padding: paddingPath,
+    content: contentPath,
+    empty: emptyPath,
+  }
   const pinLayers = {
     margin: pinMarginPath,
     padding: pinPaddingPath,
@@ -787,11 +792,7 @@ export function mountOverlay(): () => void {
     }
 
     const box = state.boxModel
-    positionOverlayDimPair(
-      mainDim,
-      domRectToOverlayDimBox(box.borderBox),
-      state.main?.el,
-    )
+    positionOverlayDimPair(mainDim, domRectToOverlayDimBox(box.borderBox), state.main?.el)
     paintBoxModel(box, hoverLayers)
     floats.style.opacity = pinned ? '0' : '1'
 

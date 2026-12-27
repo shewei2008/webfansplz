@@ -280,15 +280,18 @@ function setupEntry(): () => void {
 
   const onHostMessage = (event: MessageEvent) => {
     const data = event.data as Partial<V3InspectorHostCommandMessage> | undefined
-    if (data?.type !== V3INSPECTOR_HOST_COMMAND_MESSAGE || data.source !== V3INSPECTOR_MESSAGE_SOURCE_HOST) return
+    if (
+      data?.type !== V3INSPECTOR_HOST_COMMAND_MESSAGE ||
+      data.source !== V3INSPECTOR_MESSAGE_SOURCE_HOST
+    )
+      return
     if (!isAllowedHostOrigin(event.origin)) return
     const payload = data.payload
     if (!payload || typeof payload !== 'object' || !('command' in payload)) return
     if (payload.command === 'switchMode') {
       // 宿主下发的模式直接以「目标状态」应用，不做同模式取反
       void applyModeFromHost(payload.mode ?? null)
-    }
-    else if (payload.command === 'unpin') unpinElement()
+    } else if (payload.command === 'unpin') unpinElement()
   }
   window.addEventListener('message', onHostMessage)
 

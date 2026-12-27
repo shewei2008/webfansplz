@@ -27,7 +27,7 @@ export default {
       <a href="https://github.com/webfansplz/vite-plugin-vue-inspector"
         >Give me a star if it helps you 💗 .</a
       >
-      <div style="height: 1.5rem;width: 1.6rem">asd</div>
+      <div style="height: 1.5rem; width: 1.6rem">asd</div>
     </div>
   </div>
 </template>

@@ -201,9 +201,7 @@ function applyOverlayDimAccent(
   pinStroke?: string,
 ): void {
   const color =
-    accent === 'hover'
-      ? OVERLAY_DIM_COLOR_HOVER
-      : (pinStroke ?? OVERLAY_DIM_COLOR_PIN_CLASSIC)
+    accent === 'hover' ? OVERLAY_DIM_COLOR_HOVER : (pinStroke ?? OVERLAY_DIM_COLOR_PIN_CLASSIC)
   for (const el of [pair.width, pair.height]) {
     el.classList.toggle('is-pinned', accent === 'pin')
     el.style.setProperty('--vue-inspector-dim-stroke', color)

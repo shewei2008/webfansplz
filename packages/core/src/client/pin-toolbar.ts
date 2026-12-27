@@ -196,7 +196,12 @@ function getBridgeRect(anchor: DOMRect, toolbar: DOMRect): DOMRect | null {
   return null
 }
 
-function clampPos(left: number, top: number, tw: number, th: number): { left: number; top: number } {
+function clampPos(
+  left: number,
+  top: number,
+  tw: number,
+  th: number,
+): { left: number; top: number } {
   const vw = window.innerWidth
   const vh = window.innerHeight
   return {

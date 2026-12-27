@@ -64,17 +64,13 @@ function directText(el: Element): string {
 }
 
 /** 递归收集节点信息（限制深度与子节点数量，避免刷爆控制台） */
-export function collectNodeDump(
-  el: Element,
-  depth = 0,
-  maxDepth = 4,
-  maxChildren = 30,
-): NodeDump {
+export function collectNodeDump(el: Element, depth = 0, maxDepth = 4, maxChildren = 30): NodeDump {
   const rect = el.getBoundingClientRect()
   const children: NodeDump[] = []
   if (depth < maxDepth) {
     const list = Array.from(el.children).slice(0, maxChildren)
-    for (const child of list) children.push(collectNodeDump(child, depth + 1, maxDepth, maxChildren))
+    for (const child of list)
+      children.push(collectNodeDump(child, depth + 1, maxDepth, maxChildren))
   }
 
   return {

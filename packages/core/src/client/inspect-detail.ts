@@ -210,7 +210,9 @@ function collectEvents(el: Element, info: ElementTraceInfo): InspectDetailReport
   }
 
   const anyEl = el as any
-  const domKeys = Object.keys(anyEl).filter((k) => /^on[a-z]/i.test(k) && typeof anyEl[k] === 'function')
+  const domKeys = Object.keys(anyEl).filter(
+    (k) => /^on[a-z]/i.test(k) && typeof anyEl[k] === 'function',
+  )
   for (const k of domKeys) {
     list.push({ source: 'DOM属性处理器', name: k, detail: anyEl[k]?.name || 'fn' })
   }
@@ -280,7 +282,9 @@ function collectDataAndShared(comp: any): {
   try {
     const ctx = comp.ctx || comp.proxy
     if (ctx) {
-      const keys = Object.keys(ctx).filter((k) => !k.startsWith('$') && !k.startsWith('_')).slice(0, 30)
+      const keys = Object.keys(ctx)
+        .filter((k) => !k.startsWith('$') && !k.startsWith('_'))
+        .slice(0, 30)
       const snapshot: Record<string, unknown> = {}
       for (const k of keys) {
         try {
@@ -475,7 +479,9 @@ async function captureWithSnapdom(el: Element): Promise<ScreenshotResult> {
 }
 
 /** 汇总九段报告 */
-export async function buildDetailReport(info: ElementTraceInfo): Promise<InspectDetailReport | null> {
+export async function buildDetailReport(
+  info: ElementTraceInfo,
+): Promise<InspectDetailReport | null> {
   const el = info.el
   if (!el) return null
 
@@ -547,7 +553,10 @@ export async function buildDetailReport(info: ElementTraceInfo): Promise<Inspect
   }
 }
 
-function buildHostPayload(info: ElementTraceInfo, report: InspectDetailReport): V3InspectorInspectDetailPayload {
+function buildHostPayload(
+  info: ElementTraceInfo,
+  report: InspectDetailReport,
+): V3InspectorInspectDetailPayload {
   const [filepath, line, column] = info.pos
   const file = String(filepath ?? '')
   const ln = Number(line ?? 0)
@@ -578,10 +587,11 @@ function postDetailToHost(message: V3InspectorInspectDetailMessage): void {
   let detailPayload = message.payload
   try {
     detailPayload = JSON.parse(JSON.stringify(message.payload)) as typeof message.payload
-  } catch {
-  }
+  } catch {}
 
-  window.dispatchEvent(new CustomEvent(V3INSPECTOR_INSPECT_DETAIL_MESSAGE, { detail: detailPayload }))
+  window.dispatchEvent(
+    new CustomEvent(V3INSPECTOR_INSPECT_DETAIL_MESSAGE, { detail: detailPayload }),
+  )
 }
 
 function logReport(report: InspectDetailReport): void {

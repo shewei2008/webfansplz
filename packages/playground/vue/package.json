@@ -15,7 +15,7 @@
     "@vitejs/plugin-vue-jsx": "catalog:",
     "@vue/compiler-sfc": "catalog:",
     "sass": "catalog:",
-    "vite-plugin-inspect": "catalog:",
-    "v3inspector": "workspace:*"
+    "v3inspector": "workspace:*",
+    "vite-plugin-inspect": "catalog:"
   }
 }
