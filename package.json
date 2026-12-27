@@ -1,0 +1,44 @@
+{
+  "private": true,
+  "homepage": "https://github.com/shewei2008/webfansplz#readme",
+  "bugs": {
+    "url": "https://github.com/shewei2008/webfansplz/issues"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "QQ863248280 <863248280@qq.com>",
+  "contributors": [
+    "webfansplz (original author of vite-plugin-vue-inspector)"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shewei2008/webfansplz.git"
+  },
+  "workspaces": [
+    "packages/*",
+    "packages/playground/*"
+  ],
+  "type": "module",
+  "scripts": {
+    "play:nuxt": "vp run --filter ./packages/playground/nuxt dev",
+    "play:vue": "vp run --filter ./packages/playground/vue dev",
+    "lint": "vp check",
+    "dev": "vp pack --watch",
+    "build": "vp pack",
+    "release": "bumpp packages/core/package.json"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:dev",
+    "@vitejs/devtools-kit": "catalog:dev",
+    "bumpp": "catalog:dev",
+    "tsdown": "catalog:dev",
+    "typescript": "catalog:dev",
+    "vite": "catalog:dev",
+    "vite-plus": "catalog:dev",
+    "vue": "catalog:dev",
+    "vue-tsc": "catalog:dev"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "packageManager": "pnpm@10.30.3"
+}

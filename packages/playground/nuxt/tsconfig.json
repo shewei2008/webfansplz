@@ -1,0 +1,4 @@
+{
+  "extends": "../../../tsconfig.json",
+  "include": ["nuxt.config.ts", "App.vue", "components/**/*.vue"]
+}
